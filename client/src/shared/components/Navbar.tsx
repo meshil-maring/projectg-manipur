@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Menu, X, ChevronDown, TrendingUp, BookOpen, Users, Sparkles, Heart } from "lucide-react";
+import { Menu, X, ChevronDown, TrendingUp, BookOpen, Users, Sparkles, Heart, ShieldCheck } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Logo from "../../assets/image/logo.jpeg";
@@ -457,6 +457,34 @@ export default function Navbar() {
         {/* ── Donate button & Mobile toggle ── */}
         <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexShrink: 0 }}>
           <Link
+            to="/projectG-admin"
+            className="hidden md:inline-flex"
+            aria-label="Admin login"
+            style={{
+              alignItems: "center",
+              gap: "0.4rem",
+              padding: "0.5rem 0.85rem",
+              fontSize: "0.82rem",
+              fontWeight: 600,
+              color: "#1a3270",
+              backgroundColor: "#ffffff",
+              border: "1px solid #1a3270",
+              borderRadius: "0.5rem",
+              textDecoration: "none",
+              whiteSpace: "nowrap",
+              transition: "background-color 0.2s, color 0.2s",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = "#eef2ff";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = "#ffffff";
+            }}
+          >
+            <ShieldCheck size={14} />
+            Admin Login
+          </Link>
+          <Link
             to="/donate"
             className="hidden md:inline-flex"
             style={{
@@ -717,6 +745,28 @@ export default function Navbar() {
                 );
               })}
 
+              <Link
+                to="/projectG-admin"
+                onClick={() => setMenuOpen(false)}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "0.4rem",
+                  marginTop: "0.85rem",
+                  padding: "0.65rem 1rem",
+                  fontSize: "0.88rem",
+                  fontWeight: 600,
+                  color: "#1a3270",
+                  backgroundColor: "#ffffff",
+                  border: "1px solid #1a3270",
+                  borderRadius: "0.5rem",
+                  textDecoration: "none",
+                }}
+              >
+                <ShieldCheck size={15} />
+                Admin Login
+              </Link>
               <Link
                 to="/donate"
                 onClick={() => setMenuOpen(false)}
